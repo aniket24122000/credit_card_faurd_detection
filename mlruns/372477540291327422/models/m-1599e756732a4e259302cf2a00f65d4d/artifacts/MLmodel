@@ -1,0 +1,22 @@
+artifact_path: file:///C:/Users/HP/Desktop/Nov_project/credit_card_fraud/mlruns/372477540291327422/models/m-1599e756732a4e259302cf2a00f65d4d/artifacts
+flavors:
+  python_function:
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.sklearn
+    model_path: model.pkl
+    predict_fn: predict
+    python_version: 3.13.5
+  sklearn:
+    code: null
+    pickled_model: model.pkl
+    serialization_format: cloudpickle
+    sklearn_version: 1.7.2
+mlflow_version: 3.5.1
+model_id: m-1599e756732a4e259302cf2a00f65d4d
+model_size_bytes: 91972
+model_uuid: m-1599e756732a4e259302cf2a00f65d4d
+prompts: null
+run_id: c6dcbfa761b04d87aa6a1c2d4542ff29
+utc_time_created: '2025-11-13 17:22:55.165687'

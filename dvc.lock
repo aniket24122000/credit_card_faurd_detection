@@ -1,0 +1,65 @@
+schema: '2.0'
+stages:
+  preprocess:
+    cmd: python src/data_preprocessing.py
+    deps:
+    - path: data/credit_card_fraud.csv
+      hash: md5
+      md5: 78d907dd8a5290305ef4a5d803433612
+      size: 962
+    - path: src/data_preprocessing.py
+      hash: md5
+      md5: c1bf0f3cf70598da6cca800f29055923
+      size: 863
+    outs:
+    - path: artifacts/processed_data.csv
+      hash: md5
+      md5: 44d4e2bfb13e36bd75e8c595ec272378
+      size: 317
+  feature_engineering:
+    cmd: python src/feature_engineering.py
+    deps:
+    - path: artifacts/processed_data.csv
+      hash: md5
+      md5: 44d4e2bfb13e36bd75e8c595ec272378
+      size: 317
+    - path: src/feature_engineering.py
+      hash: md5
+      md5: bf2e445fd9577ec564b61d42d702b2ab
+      size: 846
+    outs:
+    - path: artifacts/feature_data.csv
+      hash: md5
+      md5: ea77f7eae99ab985f11fd9c75fbc8b0d
+      size: 613
+    - path: artifacts/scaler.pkl
+      hash: md5
+      md5: 6ab353908b18786ff6994e9cb93192f2
+      size: 618
+  train_model:
+    cmd: python src/model_training.py
+    deps:
+    - path: artifacts/feature_data.csv
+      hash: md5
+      md5: ea77f7eae99ab985f11fd9c75fbc8b0d
+      size: 613
+    - path: src/model_training.py
+      hash: md5
+      md5: a3072e380a32e05affa7e722a16c48c8
+      size: 3139
+    outs:
+    - path: artifacts/fraud_detection_model.pkl
+      hash: md5
+      md5: daeb850e1a46fb65d3d230168ecd84ae
+      size: 31712
+  evaluate_model:
+    cmd: python src/model_evaluation.py
+    deps:
+    - path: artifacts/fraud_detection_model.pkl
+      hash: md5
+      md5: eed8c97ccd0e14084289acfecd25dea2
+      size: 91972
+    - path: src/model_evaluation.py
+      hash: md5
+      md5: b2acb510c3f688767cc2596b1dae728c
+      size: 1059

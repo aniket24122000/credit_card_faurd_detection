@@ -1,0 +1,14 @@
+artifact_uri: file:///C:/Users/HP/Desktop/Nov_project/credit_card_fraud/mlruns/219700681956874727/3df80bf70b60475aa4bb279cfa764709/artifacts
+end_time: 1763054901273
+entry_point_name: ''
+experiment_id: '219700681956874727'
+lifecycle_stage: active
+run_id: 3df80bf70b60475aa4bb279cfa764709
+run_name: GridSearch_Run_25
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1763054901185
+status: 3
+tags: []
+user_id: HP

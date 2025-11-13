@@ -1,0 +1,10 @@
+artifact_location: file:///C:/Users/HP/Desktop/Nov_project/credit_card_fraud/mlruns/219700681956874727/models/m-98beb25c3d884ff6b504f8903bb209a7/artifacts
+creation_timestamp: 1763054902446
+experiment_id: '219700681956874727'
+last_updated_timestamp: 1763054911446
+model_id: m-98beb25c3d884ff6b504f8903bb209a7
+model_type: null
+name: model
+source_run_id: 15378fc05de649b9884c38076f1a47f3
+status: 2
+status_message: null

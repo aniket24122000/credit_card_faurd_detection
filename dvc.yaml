@@ -1,0 +1,31 @@
+stages:
+  preprocess:
+    cmd: python src/data_preprocessing.py
+    deps:
+      - src/data_preprocessing.py
+      - data/credit_card_fraud.csv
+    outs:
+      - artifacts/processed_data.csv
+
+  feature_engineering:
+    cmd: python src/feature_engineering.py
+    deps:
+      - src/feature_engineering.py
+      - artifacts/processed_data.csv
+    outs:
+      - artifacts/feature_data.csv
+      - artifacts/scaler.pkl
+
+  train_model:
+    cmd: python src/model_training.py
+    deps:
+      - src/model_training.py
+      - artifacts/feature_data.csv
+    outs:
+      - artifacts/fraud_detection_model.pkl
+
+  evaluate_model:
+    cmd: python src/model_evaluation.py
+    deps:
+      - src/model_evaluation.py
+      - artifacts/fraud_detection_model.pkl

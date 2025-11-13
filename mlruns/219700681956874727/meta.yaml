@@ -1,0 +1,6 @@
+artifact_location: file:///C:/Users/HP/Desktop/Nov_project/credit_card_fraud/mlruns/219700681956874727
+creation_time: 1763054884567
+experiment_id: '219700681956874727'
+last_update_time: 1763054884567
+lifecycle_stage: active
+name: CreditCardFraudDetection_GridSearch

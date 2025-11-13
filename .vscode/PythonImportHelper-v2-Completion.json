@@ -1,0 +1,291 @@
+[
+    {
+        "label": "FastAPI",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
+        "label": "BaseModel",
+        "importPath": "pydantic",
+        "description": "pydantic",
+        "isExtraImport": true,
+        "detail": "pydantic",
+        "documentation": {}
+    },
+    {
+        "label": "pandas",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "pandas",
+        "description": "pandas",
+        "detail": "pandas",
+        "documentation": {}
+    },
+    {
+        "label": "pickle",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "pickle",
+        "description": "pickle",
+        "detail": "pickle",
+        "documentation": {}
+    },
+    {
+        "label": "os",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "os",
+        "description": "os",
+        "detail": "os",
+        "documentation": {}
+    },
+    {
+        "label": "LabelEncoder",
+        "importPath": "sklearn.preprocessing",
+        "description": "sklearn.preprocessing",
+        "isExtraImport": true,
+        "detail": "sklearn.preprocessing",
+        "documentation": {}
+    },
+    {
+        "label": "StandardScaler",
+        "importPath": "sklearn.preprocessing",
+        "description": "sklearn.preprocessing",
+        "isExtraImport": true,
+        "detail": "sklearn.preprocessing",
+        "documentation": {}
+    },
+    {
+        "label": "accuracy_score",
+        "importPath": "sklearn.metrics",
+        "description": "sklearn.metrics",
+        "isExtraImport": true,
+        "detail": "sklearn.metrics",
+        "documentation": {}
+    },
+    {
+        "label": "precision_score",
+        "importPath": "sklearn.metrics",
+        "description": "sklearn.metrics",
+        "isExtraImport": true,
+        "detail": "sklearn.metrics",
+        "documentation": {}
+    },
+    {
+        "label": "recall_score",
+        "importPath": "sklearn.metrics",
+        "description": "sklearn.metrics",
+        "isExtraImport": true,
+        "detail": "sklearn.metrics",
+        "documentation": {}
+    },
+    {
+        "label": "f1_score",
+        "importPath": "sklearn.metrics",
+        "description": "sklearn.metrics",
+        "isExtraImport": true,
+        "detail": "sklearn.metrics",
+        "documentation": {}
+    },
+    {
+        "label": "confusion_matrix",
+        "importPath": "sklearn.metrics",
+        "description": "sklearn.metrics",
+        "isExtraImport": true,
+        "detail": "sklearn.metrics",
+        "documentation": {}
+    },
+    {
+        "label": "classification_report",
+        "importPath": "sklearn.metrics",
+        "description": "sklearn.metrics",
+        "isExtraImport": true,
+        "detail": "sklearn.metrics",
+        "documentation": {}
+    },
+    {
+        "label": "accuracy_score",
+        "importPath": "sklearn.metrics",
+        "description": "sklearn.metrics",
+        "isExtraImport": true,
+        "detail": "sklearn.metrics",
+        "documentation": {}
+    },
+    {
+        "label": "precision_score",
+        "importPath": "sklearn.metrics",
+        "description": "sklearn.metrics",
+        "isExtraImport": true,
+        "detail": "sklearn.metrics",
+        "documentation": {}
+    },
+    {
+        "label": "recall_score",
+        "importPath": "sklearn.metrics",
+        "description": "sklearn.metrics",
+        "isExtraImport": true,
+        "detail": "sklearn.metrics",
+        "documentation": {}
+    },
+    {
+        "label": "f1_score",
+        "importPath": "sklearn.metrics",
+        "description": "sklearn.metrics",
+        "isExtraImport": true,
+        "detail": "sklearn.metrics",
+        "documentation": {}
+    },
+    {
+        "label": "train_test_split",
+        "importPath": "sklearn.model_selection",
+        "description": "sklearn.model_selection",
+        "isExtraImport": true,
+        "detail": "sklearn.model_selection",
+        "documentation": {}
+    },
+    {
+        "label": "GridSearchCV",
+        "importPath": "sklearn.model_selection",
+        "description": "sklearn.model_selection",
+        "isExtraImport": true,
+        "detail": "sklearn.model_selection",
+        "documentation": {}
+    },
+    {
+        "label": "RandomForestClassifier",
+        "importPath": "sklearn.ensemble",
+        "description": "sklearn.ensemble",
+        "isExtraImport": true,
+        "detail": "sklearn.ensemble",
+        "documentation": {}
+    },
+    {
+        "label": "mlflow",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "mlflow",
+        "description": "mlflow",
+        "detail": "mlflow",
+        "documentation": {}
+    },
+    {
+        "label": "mlflow.sklearn",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "mlflow.sklearn",
+        "description": "mlflow.sklearn",
+        "detail": "mlflow.sklearn",
+        "documentation": {}
+    },
+    {
+        "label": "Transaction",
+        "kind": 6,
+        "importPath": "app.predict",
+        "description": "app.predict",
+        "peekOfCode": "class Transaction(BaseModel):\n    amount: float\n    merchant: str\n    category: str\n    location: str\n    device_type: str\n    is_international: str\n    previous_transactions: int\n# -----------------------------\n# ⚙️ Preprocessing Function",
+        "detail": "app.predict",
+        "documentation": {}
+    },
+    {
+        "label": "preprocess_input",
+        "kind": 2,
+        "importPath": "app.predict",
+        "description": "app.predict",
+        "peekOfCode": "def preprocess_input(data: Transaction):\n    df = pd.DataFrame([data.dict()])\n    # Manual encoding (should match training encoding)\n    df[\"is_international\"] = df[\"is_international\"].map({\"Yes\": 1, \"No\": 0})\n    df[\"device_type\"] = df[\"device_type\"].map({\"Mobile\": 0, \"Desktop\": 1, \"Tablet\": 2}).fillna(0)\n    df[\"category\"] = df[\"category\"].astype(\"category\").cat.codes\n    df[\"merchant\"] = df[\"merchant\"].astype(\"category\").cat.codes\n    df[\"location\"] = df[\"location\"].astype(\"category\").cat.codes\n    # Scale numeric columns using trained scaler\n    df[[\"amount\", \"previous_transactions\"]] = scaler.transform(",
+        "detail": "app.predict",
+        "documentation": {}
+    },
+    {
+        "label": "home",
+        "kind": 2,
+        "importPath": "app.predict",
+        "description": "app.predict",
+        "peekOfCode": "def home():\n    return {\"message\": \"💳 Credit Card Fraud Detection API is live 🚀\"}\n# -----------------------------\n# 🔮 Prediction Endpoint\n# -----------------------------\n@app.post(\"/predict\")\ndef predict_fraud(transaction: Transaction):\n    df = preprocess_input(transaction)\n    prediction = model.predict(df)[0]\n    result = \"🚨 Fraudulent Transaction\" if prediction == 1 else \"✅ Genuine Transaction\"",
+        "detail": "app.predict",
+        "documentation": {}
+    },
+    {
+        "label": "predict_fraud",
+        "kind": 2,
+        "importPath": "app.predict",
+        "description": "app.predict",
+        "peekOfCode": "def predict_fraud(transaction: Transaction):\n    df = preprocess_input(transaction)\n    prediction = model.predict(df)[0]\n    result = \"🚨 Fraudulent Transaction\" if prediction == 1 else \"✅ Genuine Transaction\"\n    return {\"prediction\": int(prediction), \"message\": result}",
+        "detail": "app.predict",
+        "documentation": {}
+    },
+    {
+        "label": "app",
+        "kind": 5,
+        "importPath": "app.predict",
+        "description": "app.predict",
+        "peekOfCode": "app = FastAPI(\n    title=\"💳 Credit Card Fraud Detection API\",\n    description=\"Predict if a transaction is fraudulent or genuine\",\n    version=\"1.0.0\"\n)\n# -----------------------------\n# 📦 Load Model and Scaler\n# -----------------------------\nMODEL_PATH = \"artifacts/fraud_detection_model.pkl\"\nSCALER_PATH = \"artifacts/scaler.pkl\"",
+        "detail": "app.predict",
+        "documentation": {}
+    },
+    {
+        "label": "MODEL_PATH",
+        "kind": 5,
+        "importPath": "app.predict",
+        "description": "app.predict",
+        "peekOfCode": "MODEL_PATH = \"artifacts/fraud_detection_model.pkl\"\nSCALER_PATH = \"artifacts/scaler.pkl\"\nif not os.path.exists(MODEL_PATH) or not os.path.exists(SCALER_PATH):\n    raise RuntimeError(\"❌ Model or Scaler not found in 'artifacts/' folder!\")\nwith open(MODEL_PATH, \"rb\") as f:\n    model = pickle.load(f)\nwith open(SCALER_PATH, \"rb\") as f:\n    scaler = pickle.load(f)\nprint(\"✅ Model and Scaler loaded successfully!\")\n# -----------------------------",
+        "detail": "app.predict",
+        "documentation": {}
+    },
+    {
+        "label": "SCALER_PATH",
+        "kind": 5,
+        "importPath": "app.predict",
+        "description": "app.predict",
+        "peekOfCode": "SCALER_PATH = \"artifacts/scaler.pkl\"\nif not os.path.exists(MODEL_PATH) or not os.path.exists(SCALER_PATH):\n    raise RuntimeError(\"❌ Model or Scaler not found in 'artifacts/' folder!\")\nwith open(MODEL_PATH, \"rb\") as f:\n    model = pickle.load(f)\nwith open(SCALER_PATH, \"rb\") as f:\n    scaler = pickle.load(f)\nprint(\"✅ Model and Scaler loaded successfully!\")\n# -----------------------------\n# 📊 Input Schema (Pydantic)",
+        "detail": "app.predict",
+        "documentation": {}
+    },
+    {
+        "label": "load_data",
+        "kind": 2,
+        "importPath": "src.data_ingestion",
+        "description": "src.data_ingestion",
+        "peekOfCode": "def load_data(file_path):\n    \"\"\"Loads dataset from CSV\"\"\"\n    if not os.path.exists(file_path):\n        raise FileNotFoundError(f\"❌ File not found: {file_path}\")\n    df = pd.read_csv(file_path)\n    print(f\"✅ Data loaded successfully with shape {df.shape}\")\n    return df\nif __name__ == \"__main__\":\n    df = load_data(\"data/credit_card_fraud.csv\")\n    print(df.head())",
+        "detail": "src.data_ingestion",
+        "documentation": {}
+    },
+    {
+        "label": "preprocess_data",
+        "kind": 2,
+        "importPath": "src.data_preprocessing",
+        "description": "src.data_preprocessing",
+        "peekOfCode": "def preprocess_data(df):\n    \"\"\"Preprocess the raw data\"\"\"\n    df = df.drop(['transaction_id', 'customer_id', 'transaction_time'], axis=1)\n    cat_cols = ['merchant', 'category', 'location', 'device_type', 'is_international']\n    label_encoders = {}\n    for col in cat_cols:\n        le = LabelEncoder()\n        df[col] = le.fit_transform(df[col])\n        label_encoders[col] = le\n    os.makedirs(\"artifacts\", exist_ok=True)",
+        "detail": "src.data_preprocessing",
+        "documentation": {}
+    },
+    {
+        "label": "feature_engineering",
+        "kind": 2,
+        "importPath": "src.feature_engineering",
+        "description": "src.feature_engineering",
+        "peekOfCode": "def feature_engineering(df):\n    \"\"\"Feature scaling and transformation\"\"\"\n    scaler = StandardScaler()\n    num_cols = ['amount', 'previous_transactions']\n    df[num_cols] = scaler.fit_transform(df[num_cols])\n    os.makedirs(\"artifacts\", exist_ok=True)\n    df.to_csv(\"artifacts/feature_data.csv\", index=False)\n    with open(\"artifacts/scaler.pkl\", \"wb\") as f:\n        pickle.dump(scaler, f)\n    print(\"✅ Feature engineering complete — files saved:\")",
+        "detail": "src.feature_engineering",
+        "documentation": {}
+    },
+    {
+        "label": "evaluate_model",
+        "kind": 2,
+        "importPath": "src.model_evaluation",
+        "description": "src.model_evaluation",
+        "peekOfCode": "def evaluate_model(X_test, y_test, model_path=\"artifacts/fraud_detection_model.pkl\"):\n    \"\"\"Evaluate trained model\"\"\"\n    with open(model_path, \"rb\") as f:\n        model = pickle.load(f)\n    y_pred = model.predict(X_test)\n    print(\"\\n✅ Model Evaluation Results:\")\n    print(\"Accuracy:\", round(accuracy_score(y_test, y_pred), 3))\n    print(\"Precision:\", round(precision_score(y_test, y_pred), 3))\n    print(\"Recall:\", round(recall_score(y_test, y_pred), 3))\n    print(\"F1 Score:\", round(f1_score(y_test, y_pred), 3))",
+        "detail": "src.model_evaluation",
+        "documentation": {}
+    },
+    {
+        "label": "train_model_with_tuning",
+        "kind": 2,
+        "importPath": "src.model_training",
+        "description": "src.model_training",
+        "peekOfCode": "def train_model_with_tuning(df):\n    \"\"\"Train RandomForest with GridSearchCV and log all results in MLflow\"\"\"\n    X = df.drop('fraud', axis=1)\n    y = df['fraud']\n    X_train, X_test, y_train, y_test = train_test_split(\n        X, y, test_size=0.3, random_state=42, stratify=y\n    )\n    # Define parameter grid\n    param_grid = {\n        'n_estimators': [50, 100, 150],",
+        "detail": "src.model_training",
+        "documentation": {}
+    }
+]
